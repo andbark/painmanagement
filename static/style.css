@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+body {
+  margin: 0;
+  background: #f6f8fc;
+  color: #1f2a44;
+}
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem 2rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.card,
+.panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 2px 8px rgba(26, 41, 74, 0.08);
+}
+.metric {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+.form-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+input, button {
+  margin-top: 0.3rem;
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #cfd6e3;
+  box-sizing: border-box;
+}
+button {
+  background: #3159f5;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  border-bottom: 1px solid #e6ebf4;
+  padding: 0.55rem;
+  font-size: 0.95rem;
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pain Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Daily Pain Tracker</h1>
+      <p>Track pain over time with manual and SMS check-ins.</p>
+
+      <section class="cards">
+        <article class="card">
+          <h2>Latest</h2>
+          <p class="metric">{{ latest if latest is not none else '—' }}</p>
+        </article>
+        <article class="card">
+          <h2>Overall Avg</h2>
+          <p class="metric">{{ overall_avg if overall_avg is not none else '—' }}</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Manual Entry</h2>
+        <form method="post" action="/log" class="form-grid">
+          <label>
+            Pain level (1-10)
+            <input type="number" name="pain_level" min="1" max="10" required />
+          </label>
+          <label>
+            Note (optional)
+            <input type="text" name="note" placeholder="e.g., headache improved after walk" />
+          </label>
+          <button type="submit">Save Entry</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Daily Summary</h2>
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Average</th><th>Entries</th></tr>
+          </thead>
+          <tbody>
+            {% for day in daily_summary %}
+            <tr><td>{{ day.day }}</td><td>{{ day.avg }}</td><td>{{ day.count }}</td></tr>
+            {% else %}
+            <tr><td colspan="3">No entries yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Logs</h2>
+        <table>
+          <thead>
+            <tr><th>Timestamp</th><th>Pain</th><th>Source</th><th>Note</th></tr>
+          </thead>
+          <tbody>
+            {% for row in logs %}
+            <tr>
+              <td>{{ row['created_at'] }}</td>
+              <td>{{ row['pain_level'] }}</td>
+              <td>{{ row['source'] }}</td>
+              <td>{{ row['note'] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">No logs yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
